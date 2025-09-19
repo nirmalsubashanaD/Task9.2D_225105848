@@ -1,0 +1,390 @@
+/* Plans.css - Professional pricing page styles with improved padding */
+
+/* Main container */
+.plans-container {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60px 20px 120px 20px; /* Increased bottom padding significantly */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Background animation */
+.plans-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(1deg); }
+}
+
+/* Content wrapper */
+.plans-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 80px; /* Added extra bottom padding to content */
+}
+
+/* Main title */
+.plans-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.plans-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 2px;
+}
+
+/* Subtitle */
+.plans-subtitle {
+  font-size: 1.25rem;
+  text-align: center;
+  margin-bottom: 60px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Cards container */
+.plans-cards-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  margin-bottom: 60px; /* Added margin bottom to cards container */
+}
+
+/* Individual plan cards */
+.plan-card {
+  flex: 1;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px 30px 50px 30px; /* Increased bottom padding of cards */
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  margin-bottom: 20px; /* Added margin bottom to individual cards */
+}
+
+.plan-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.plan-card:hover::before {
+  transform: scaleX(1);
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Premium card special styling */
+.plan-card.premium {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+.plan-card.premium::before {
+  background: linear-gradient(90deg, #ffd700, #ffed4e);
+  height: 8px;
+}
+
+.plan-card.premium:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium badge */
+.premium-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #333;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+/* Plan titles */
+.plan-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+/* Plan descriptions */
+.plan-description {
+  font-size: 1rem;
+  color: #666;
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Price styling */
+.plan-price {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.plan-price .currency {
+  font-size: 1.5rem;
+  vertical-align: top;
+}
+
+.plan-price .period {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #999;
+}
+
+/* Features list */
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 40px 0; /* Increased bottom margin */
+}
+
+.plan-features li {
+  padding: 12px 0;
+  color: #555;
+  position: relative;
+  padding-left: 30px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plan-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #4CAF50;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.plan-features li:not(:last-child) {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Action buttons */
+.plan-button {
+  width: 100%;
+  padding: 18px 24px; /* Increased padding for better visibility */
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px; /* Added margin bottom to buttons */
+}
+
+/* Free plan button */
+.plan-button.free {
+  background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+  color: #555;
+  border: 2px solid transparent;
+}
+
+.plan-button.free:hover {
+  background: linear-gradient(135deg, #d5d5d5, #a8a8a8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Premium plan button */
+.plan-button.premium {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.plan-button.premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.plan-button.premium:hover::before {
+  left: 100%;
+}
+
+.plan-button.premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* Button link styling */
+.plan-button-link {
+  text-decoration: none;
+  display: block;
+  margin-top: 20px; /* Added top margin to button links */
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .plans-container {
+    padding: 40px 15px 150px 15px; /* Increased mobile bottom padding */
+  }
+  
+  .plans-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .plans-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    padding: 0 20px;
+  }
+  
+  .plans-cards-container {
+    flex-direction: column;
+    gap: 30px; /* Increased gap on mobile */
+    align-items: center;
+    margin-bottom: 80px; /* Increased margin bottom on mobile */
+  }
+  
+  .plan-card {
+    max-width: 100%;
+    padding: 30px 25px 40px 25px; /* Increased bottom padding on mobile */
+    margin-bottom: 30px; /* Increased margin bottom on mobile */
+  }
+  
+  .plan-card.premium {
+    transform: none;
+  }
+  
+  .plan-card.premium:hover {
+    transform: translateY(-5px);
+  }
+  
+  .plan-price {
+    font-size: 2.5rem;
+  }
+  
+  .plans-content {
+    padding-bottom: 100px; /* Increased content bottom padding on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .plans-container {
+    padding: 30px 15px 120px 15px; /* Further increased bottom padding for small screens */
+  }
+  
+  .plans-title {
+    font-size: 2rem;
+  }
+  
+  .plan-card {
+    padding: 25px 20px 35px 20px; /* Adjusted padding for very small screens */
+    margin-bottom: 25px;
+  }
+  
+  .plan-title {
+    font-size: 1.75rem;
+  }
+  
+  .plan-price {
+    font-size: 2rem;
+  }
+}
+
+/* Focus states for accessibility */
+.plan-button:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.5);
+  outline-offset: 2px;
+}
+
+/* Loading states */
+.plan-button.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.plan-button.loading:hover {
+  transform: none !important;
+}
+
+/* Ensure buttons are always visible */
+.plan-button-link:last-child {
+  margin-bottom: 0;
+}
+
+/* Add extra space at the very bottom to ensure scrollability */
+.plans-container::after {
+  content: '';
+  display: block;
+  height: 60px;
+}
